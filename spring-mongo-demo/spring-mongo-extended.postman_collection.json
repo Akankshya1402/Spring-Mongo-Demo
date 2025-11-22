@@ -1,0 +1,165 @@
+{
+  "info": {
+    "name": "Spring Mongo Extended CRUD APIs",
+    "_postman_id": "abcd1234-5678-9999-0000-xyz987654321",
+    "description": "Full CRUD API collection for Spring Boot + MongoDB (Author, Category, Book, Review)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+
+    {
+      "name": "AUTHORS",
+      "item": [
+        {
+          "name": "Create Author",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"James Clear\",\n  \"email\": \"james@gmail.com\",\n  \"bio\": \"Author of self-help books\"\n}"
+            },
+            "url": "http://localhost:8080/api/authors"
+          }
+        },
+        {
+          "name": "Get All Authors",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/authors"
+          }
+        },
+        {
+          "name": "Get Author By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/authors/:id"
+          }
+        },
+        {
+          "name": "Delete Author",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/authors/:id"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "CATEGORIES",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Self Help\",\n  \"description\": \"Motivational books\"\n}"
+            },
+            "url": "http://localhost:8080/api/categories"
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/categories"
+          }
+        },
+        {
+          "name": "Get Category By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/categories/:id"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/categories/:id"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "BOOKS",
+      "item": [
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Atomic Habits\",\n  \"authorId\": \"PUT_AUTHOR_ID\",\n  \"categoryId\": \"PUT_CATEGORY_ID\",\n  \"price\": 450\n}"
+            },
+            "url": "http://localhost:8080/api/books"
+          }
+        },
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/books"
+          }
+        },
+        {
+          "name": "Get Book By ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/books/:id"
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Title\",\n  \"authorId\": \"PUT_AUTHOR_ID\",\n  \"categoryId\": \"PUT_CATEGORY_ID\",\n  \"price\": 500\n}"
+            },
+            "url": "http://localhost:8080/api/books/:id"
+          }
+        },
+        {
+          "name": "Delete Book",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/books/:id"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "REVIEWS",
+      "item": [
+        {
+          "name": "Add Review to Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewer\": \"Akankshya\",\n  \"rating\": 5,\n  \"comment\": \"Amazing book!\"\n}"
+            },
+            "url": "http://localhost:8080/api/books/:id/reviews"
+          }
+        },
+        {
+          "name": "Get All Reviews of Book",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/books/:id/reviews"
+          }
+        }
+      ]
+    }
+
+  ]
+}
